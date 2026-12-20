@@ -1,0 +1,31 @@
+
+
+<html>
+<head>
+    <title>FWAD Experiment 3</title>
+</head>
+<body>
+    <h1>Bharath T (26000788)</h1>
+    <h2>Churn Rate Calculator</h2>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <label>Initial Customers:</label>
+        <input type="number" name="Initcust" value="{{ I }}" >
+        <br><br>
+
+        <label>Lost Customers:</label>
+        <input type="number" name="Custlost" value="{{ C }}" >
+        <br><br>
+
+        <input type="submit" value="Calculate">
+        <br><br>
+
+        <label>Churn Rate:</label>
+        <input type="number" value="{{ rate }}" >
+    </form>
+</body>
+</html>
+
+

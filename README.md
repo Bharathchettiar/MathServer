@@ -46,45 +46,66 @@ Publish the website in Localhost.
 views.py
 
 from django.shortcuts import render
-def gst_bill(request):
-    v = float(request.POST.get('initial customers', '0'))
-    s = float(request.POST.get('present customers', '0'))
-    bill = v + (v * s / 100) if request.method == 'POST' else 0
-    print("initial customers =",v)
-    print("present customers =",s)
-    print("churn rate =",bill)
-    return render(request, 'bharathapp/gst.html',{'v': v, 's': s, 'bill': bill})
+def churn_rate(request):
+    I = float(request.POST.get('Initcust', '0'))
+    C = float(request.POST.get('Custlost', '0'))
+    rate = (C / I) * 100 if request.method == 'POST' and I != 0 else 0
+    print("Initcust =", I)
+    print("Custlost =", C)
+    print("Churn rate =", rate)
+    return render(request, 'churnapp/churn.html', {
+        'I': I,
+        'C': C,
+        'rate': rate
+    })
 
 urls.py      
 
 from django.contrib import admin
 from django.urls import path
-from bharathapp import views
+from churnapp import views
 
-urlpatterns = [path('', views.gst_bill, name='gst_bill'),]
+urlpatterns = [
+    path('', views.churn_rate, name='churn_rate'),
+]
 
+churn.html
 
 <html>
-    <head><title>calculator</title></head>
-    <body>
-        <h1 align="center"> Bharath (26000788)</h1>
-        <form method="POST">
-            {% csrf_token %}
-            <label for="present-cust">Present customers</label>
-            <input id="present-cust" type="number" name="PresentCust" min="0" step="1" value="{{ PresentCust }}" required><br><br>
-            <label for="initial-cust">Initial customers</label>
-            <input id="initial-cust" type="number" name="initialCust" min="1" step="1" value="{{ initialCust }}" required><br><br>
-            <button type="submit">Calculate</button>
-        </form>
-    </body>
+<head>
+    <title>FWAD Experiment 3</title>
+</head>
+<body>
+    <h1>Bharath T (26000788)</h1>
+    <h2>Churn Rate Calculator</h2>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <label>Initial Customers:</label>
+        <input type="number" name="Initcust" value="{{ I }}" >
+        <br><br>
+
+        <label>Lost Customers:</label>
+        <input type="number" name="Custlost" value="{{ C }}" >
+        <br><br>
+
+        <input type="submit" value="Calculate">
+        <br><br>
+
+        <label>Churn Rate:</label>
+        <input type="number" value="{{ rate }}" >
+    </form>
+</body>
 </html>
+
 ```
 
 ## OUTPUT - SERVER SIDE:
-![alt text](<Screenshot 2026-11-24 071449.png>)
+![alt text](image.png)
 
 ## OUTPUT - WEBPAGE:
-![alt text](<Screenshot 2026-11-24 071434.png>)
+![alt text](<Screenshot (49).png>)
 
 ## RESULT:
 The the web page to calculate Churn Rate using server-side scripts is created successfully.
